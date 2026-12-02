@@ -1,16 +1,55 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { CapabilitiesBento } from './components/CapabilitiesBento';
 import { JourneyTimeline } from './components/JourneyTimeline';
+import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { CaseStudyDrawer } from './components/CaseStudyDrawer';
-import type { ProjectItem } from './data/projects';
+import { ProjectPage } from './components/ProjectPage';
+import { getProjectById, getProjectPath, type ProjectItem } from './data/projects';
 
-export default function App() {
+function getProjectIdFromPathname(pathname: string): string | null {
+  const match = pathname.match(/^\/projects\/([^/]+)\/?$/);
+  return match ? match[1] : null;
+}
+
+export default function App({ initialPathname = '/' }: { initialPathname?: string }) {
+  const routeProjectId = getProjectIdFromPathname(initialPathname);
+  const routeProject = routeProjectId ? getProjectById(routeProjectId) : undefined;
+
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  const openProjectDrawer = useCallback((project: ProjectItem) => {
+    setSelectedProject(project);
+    if (typeof window !== 'undefined') {
+      const targetUrl = getProjectPath(project.id);
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({ drawerProjectId: project.id }, '', targetUrl);
+      }
+    }
+  }, []);
+
+  const closeProjectDrawer = useCallback(() => {
+    setSelectedProject(null);
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+    }
+  }, []);
+
+  useEffect(() => {
+    if (routeProject) return;
+
+    const onPopState = () => {
+      const slug = getProjectIdFromPathname(window.location.pathname);
+      setSelectedProject(slug ? (getProjectById(slug) ?? null) : null);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [routeProject]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -25,20 +64,26 @@ export default function App() {
         </div>
 
         <div className="relative z-10">
-          <Navbar />
-          <main>
-            <Hero />
-            <ProjectsSection onSelectProject={setSelectedProject} />
-            <CapabilitiesBento />
-            <JourneyTimeline />
-            <ContactSection />
-          </main>
+          {routeProject ? (
+            <ProjectPage project={routeProject} />
+          ) : (
+            <>
+              <Navbar isHome />
+              <main>
+                <Hero />
+                <ProjectsSection onSelectProject={openProjectDrawer} />
+                <CapabilitiesBento />
+                <JourneyTimeline />
+                <FaqSection />
+                <ContactSection />
+              </main>
+            </>
+          )}
         </div>
 
-        <CaseStudyDrawer
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
+        {!routeProject && (
+          <CaseStudyDrawer project={selectedProject} onClose={closeProjectDrawer} />
+        )}
       </div>
     </MotionConfig>
   );

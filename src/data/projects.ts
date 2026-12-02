@@ -30,7 +30,11 @@ export interface ProjectItem {
   summary: string;
   overview: string;
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   drawerImage?: string;
+  drawerImageWidth?: number;
+  drawerImageHeight?: number;
   drawerImageCaption?: string;
   codePreview?: CodeLine[];
   metrics: ProjectMetric[];
@@ -66,7 +70,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'An autonomous mobile robotic platform built on Raspberry Pi 4, MediaPipe Pose Estimation, and a 360° 2D YDLIDAR laser scanner. Sensor fusion isolates the human target from background clutter, tracks position and velocity through temporary occlusions, and drives smooth DC motor motion with active stiction deadband compensation.',
     image: '/projects/cart.jpg',
+    imageWidth: 675,
+    imageHeight: 900,
     drawerImage: '/projects/cart.jpg',
+    drawerImageWidth: 675,
+    drawerImageHeight: 900,
     drawerImageCaption: 'Raspberry Pi 4, YDLIDAR 360° stack & L298N drive train',
     metrics: [
       { value: '10 Hz', label: 'Kalman tracking' },
@@ -121,7 +129,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'An autonomous dual-core ESP32-WROOM-32 solar tracking node with dual INA219 high-side I²C current/voltage monitors, Li-ion battery State-of-Charge & Time-to-Empty modeling, automated precipitation staging, and a real-time full-stack WebSocket telemetry studio with bi-directional MQTT control.',
     image: '/projects/solar.jpg',
+    imageWidth: 675,
+    imageHeight: 900,
     drawerImage: '/projects/solar-dash.jpg',
+    drawerImageWidth: 900,
+    drawerImageHeight: 675,
     drawerImageCaption: 'Physical solar prototype streaming to the live React Telemetry Studio',
     metrics: [
       { value: '2× INA219', label: 'I²C telemetry' },
@@ -191,7 +203,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'Automated reservoir level sensing and refill controller built on ESP32 FreeRTOS dual-core execution with a waterproof JSN-SR04M-2 ultrasonic transducer, active-LOW 5V relay pump actuation, and a direct browser-to-HiveMQ WebSocket dashboard.',
     image: '/projects/tank.jpg',
+    imageWidth: 900,
+    imageHeight: 675,
     drawerImage: '/projects/tank.jpg',
+    drawerImageWidth: 900,
+    drawerImageHeight: 675,
     drawerImageCaption: 'ESP32 hardware setup with ultrasonic probe, relay pump & live dashboard',
     metrics: [
       { value: '2 Cores', label: 'FreeRTOS + mutex' },
@@ -236,7 +252,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'A privacy-first personal finance & envelope-budgeting mobile app tailored for Sri Lankan university students (LKR / රු.). Combines a Safe-to-Spend daily calculator, gamified budget envelopes, and a conversational AI assistant using strict LLM Function Calling.',
     image: '/projects/salli.jpg',
+    imageWidth: 405,
+    imageHeight: 900,
     drawerImage: '/projects/salli.jpg',
+    drawerImageWidth: 405,
+    drawerImageHeight: 900,
     drawerImageCaption: 'SalliMate Expo mobile dashboard with Safe-to-Spend & LKR ledger',
     metrics: [
       { value: 'Tool Use', label: 'LLM function calling' },
@@ -289,7 +309,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'An integrated smart-lighting and environmental monitoring build linking a NodeMCU (ESP8266) circuit to a cross-platform Flutter app through Firebase Realtime Database for remote 230 V AC bulb switching and live DHT11 climate telemetry.',
     image: '/projects/bulb.jpg',
+    imageWidth: 640,
+    imageHeight: 471,
     drawerImage: '/projects/bulb.jpg',
+    drawerImageWidth: 640,
+    drawerImageHeight: 471,
     drawerImageCaption: 'NodeMCU, 5V-to-230V AC relay switching circuit & DHT11 prototype',
     metrics: [
       { value: '5V → 230V', label: 'relay isolation' },
@@ -525,7 +549,11 @@ export const PROJECTS: ProjectItem[] = [
     overview:
       'An embedded robotics build combining infrared reflectance arrays for closed-loop path tracking with forward ultrasonic rangefinding to halt cleanly before obstacles on an Arduino-controlled wheeled chassis.',
     image: '/projects/linebot.jpg',
+    imageWidth: 900,
+    imageHeight: 675,
     drawerImage: '/projects/linebot.jpg',
+    drawerImageWidth: 900,
+    drawerImageHeight: 675,
     drawerImageCaption: 'Assembled Arduino chassis with ultrasonic rangefinder & IR line sensors',
     metrics: [
       { value: 'IR + US', label: 'dual sensor loop' },
@@ -555,3 +583,11 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/DaniduZe/Obstacle-Avoide-Line-Following-Robot',
   },
 ];
+
+export function getProjectPath(id: string): string {
+  return `/projects/${id}/`;
+}
+
+export function getProjectById(id: string): ProjectItem | undefined {
+  return PROJECTS.find((p) => p.id === id);
+}

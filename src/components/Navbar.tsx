@@ -1,21 +1,26 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Github, Linkedin, Mail, Menu, MessageCircle, X } from 'lucide-react';
+import { BookOpen, Download, Github, Linkedin, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 const NAV_ITEMS = [
   { id: 'work', num: '01', label: 'Work', meta: '8 projects' },
   { id: 'stack', num: '02', label: 'Stack', meta: 'L1 → L5' },
   { id: 'journey', num: '03', label: 'Journey', meta: 'since 2021' },
-  { id: 'contact', num: '04', label: 'Contact', meta: 'say hello' },
+  { id: 'faq', num: '04', label: 'FAQ', meta: 'Q&A' },
+  { id: 'contact', num: '05', label: 'Contact', meta: 'say hello' },
 ] as const;
 
-export function Navbar() {
+export function Navbar({ isHome = true }: { isHome?: boolean }) {
   const [activeSection, setActiveSection] = useState<string>('work');
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const sectionHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
+  const topHref = isHome ? '#top' : '/';
+
   // Track active section in viewport
   useEffect(() => {
+    if (!isHome) return;
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
       Boolean
     ) as HTMLElement[];
@@ -36,7 +41,7 @@ export function Navbar() {
 
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   // Lock body scroll & support Escape when mobile drawer is open
   useEffect(() => {
@@ -61,7 +66,7 @@ export function Navbar() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 lg:h-[76px] lg:px-20">
           {/* Logo */}
           <a
-            href="#top"
+            href={topHref}
             className="group flex items-center gap-3 text-sm text-[#EDEDED] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6F432]"
           >
             <span className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#2A2A2E] bg-[#0F0F10] font-mono text-xs font-bold text-[#C6F432] transition-colors group-hover:border-[#C6F432]/60">
@@ -75,13 +80,13 @@ export function Navbar() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex lg:gap-8">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-4 md:flex lg:gap-7">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
-                  href={`#${item.id}`}
+                  href={sectionHref(item.id)}
                   className={`font-mono text-xs tracking-[0.06em] whitespace-nowrap uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6F432] ${
                     isActive ? 'text-[#EDEDED]' : 'text-[#8A8A93] hover:text-[#EDEDED]'
                   }`}
@@ -171,7 +176,7 @@ export function Navbar() {
                     return (
                       <motion.a
                         key={item.id}
-                        href={`#${item.id}`}
+                        href={sectionHref(item.id)}
                         onClick={() => setMenuOpen(false)}
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -235,6 +240,15 @@ export function Navbar() {
                     className="flex h-[52px] w-[52px] items-center justify-center rounded-xl border border-[#222226] bg-[#0F0F10] text-[#B4B4BB] hover:border-[#C6F432]/50 hover:text-[#C6F432]"
                   >
                     <MessageCircle className="h-5 w-5" />
+                  </a>
+                  <a
+                    href={PROFILE.mediumUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Medium"
+                    className="flex h-[52px] w-[52px] items-center justify-center rounded-xl border border-[#222226] bg-[#0F0F10] text-[#B4B4BB] hover:border-[#C6F432]/50 hover:text-[#C6F432]"
+                  >
+                    <BookOpen className="h-5 w-5" />
                   </a>
                 </div>
 

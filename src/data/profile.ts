@@ -1,5 +1,5 @@
 export interface ContactChannel {
-  id: 'email' | 'phone' | 'whatsapp' | 'github' | 'linkedin';
+  id: 'email' | 'phone' | 'whatsapp' | 'github' | 'linkedin' | 'medium';
   label: string;
   value: string;
   href: string;
@@ -14,12 +14,33 @@ export interface ProofStat {
   mobileLabel: string;
 }
 
+export const SITE_URL = 'https://daniduze.github.io';
+export const EXPERIENCE_START_YM = '2023-05';
+
+/**
+ * Computes elapsed years and months from EXPERIENCE_START_YM to an ISO YYYY-MM-DD build date
+ * so server-rendered HTML and client hydration always match byte-for-byte.
+ */
+export function getExperienceDuration(isoDate: string): string {
+  const [startYear, startMonth] = EXPERIENCE_START_YM.split('-').map(Number);
+  const [endYear, endMonth] = isoDate.split('-').map(Number);
+  if (!startYear || !startMonth || !endYear || !endMonth) return '3y 6m';
+
+  const totalMonths = Math.max(0, (endYear - startYear) * 12 + (endMonth - startMonth));
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  if (years === 0) return `${months}m`;
+  if (months === 0) return `${years}y`;
+  return `${years}y ${months}m`;
+}
+
 export const PROFILE = {
   name: 'Danidu Sennath',
   fullName: 'Danidu Sennath Kawudupitiya',
   handle: 'danidu.sennath',
   roleSuffix: 'engineer',
-  kicker: 'Software & Electronics Engineer — Sri Lanka',
+  kicker: 'Danidu Sennath · Software, IoT, Robotics & AI Engineer — Sri Lanka',
   availability: 'Available for freelance',
   headlineLines: [
     { text: 'Hardware', arrow: true },
@@ -42,12 +63,17 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/danidu-sennath',
   linkedinHandle: 'in/danidu-sennath',
   mediumUrl: 'https://medium.com/@danidusennath',
+  mediumHandle: 'medium.com/@danidusennath',
   resumeUrl: '/Danidu-Sennath-Resume.pdf',
 } as const;
 
 export const HERO_STATS: ProofStat[] = [
   { value: '20', label: 'public repositories', mobileLabel: 'repos' },
-  { value: '3y 6m', label: 'engineering experience', mobileLabel: 'experience' },
+  {
+    value: getExperienceDuration(__BUILD_DATE__),
+    label: 'engineering experience',
+    mobileLabel: 'experience',
+  },
   { value: 'BTech', label: 'Electronics · SLTC', mobileLabel: 'Electronics' },
 ];
 
@@ -110,6 +136,14 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     value: PROFILE.linkedinHandle,
     href: PROFILE.linkedinUrl,
     actionLabel: 'Open',
+    external: true,
+  },
+  {
+    id: 'medium',
+    label: 'Medium',
+    value: PROFILE.mediumHandle,
+    href: PROFILE.mediumUrl,
+    actionLabel: 'Read',
     external: true,
   },
 ];
