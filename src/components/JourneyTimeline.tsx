@@ -25,9 +25,9 @@ export function JourneyTimeline() {
                 Experience, education <span className="text-[#55555C]">&amp; milestones.</span>
               </h2>
               <p className="mt-4 max-w-[360px] text-[15px] leading-[1.6] text-[#8A8A93]">
-                Independent freelance engineering across IoT, hardware, AI and full-stack, backed by
-                industry IoT product development at OREL Corporation and an Electronics BTech at
-                SLTC.
+                {PROFILE.fullName} — independent freelance engineering across IoT, hardware, AI and
+                full-stack, backed by industry IoT product development at OREL Corporation and an
+                Electronics BTech at SLTC.
               </p>
 
               <div className="mt-7 flex flex-wrap gap-2.5">
@@ -82,7 +82,7 @@ export function JourneyTimeline() {
                   <div className="min-w-0 flex-1 border-b border-[#18181B] pb-6 last:border-b-0 sm:pb-7">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10.5px] tracking-[0.05em] uppercase text-[#6B6B73] sm:text-[11px]">
                       <span className="text-[#C6F432]">{entry.kind}</span>
-                      <span>{entry.dateRange}</span>
+                      <time dateTime={entry.startDate}>{entry.dateRange}</time>
                       {entry.badge && (
                         <span
                           className={`inline-flex h-[22px] items-center rounded-md border px-2 text-[10px] ${

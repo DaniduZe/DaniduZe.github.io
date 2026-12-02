@@ -63,6 +63,9 @@ export function AsciiPortrait({
     let cancelled = false;
     let rafId: number | null = null;
     let isVisible = true;
+    let hasInitialized = false;
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    let isDesktop = desktopQuery.matches;
     let logicalWidth = 620;
     let logicalHeight = 720;
     let cells: AsciiCell[] = [];
@@ -303,48 +306,95 @@ export function AsciiPortrait({
       }
     };
 
+    const stopAnimation = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const startAnimation = () => {
+      if (
+        !cancelled &&
+        !prefersReducedMotion &&
+        isVisible &&
+        isDesktop &&
+        cells.length > 0 &&
+        rafId === null
+      ) {
+        rafId = requestAnimationFrame(animate);
+      }
+    };
+
+    const loadPortrait = () => {
+      if (hasInitialized || cancelled) return;
+      hasInitialized = true;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = async () => {
+        if (cancelled) return;
+        if (document.fonts && document.fonts.ready) {
+          try {
+            await document.fonts.ready;
+          } catch {
+            // Proceed with fallback monospace if font promise rejects
+          }
+        }
+        if (cancelled) return;
+        buildGrid(img);
+        startTime = performance.now();
+        if (prefersReducedMotion) {
+          drawStaticFrame();
+        } else {
+          startAnimation();
+        }
+      };
+      img.src = imageSrc;
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries[0]?.isIntersecting ?? true;
         isVisible = visible;
-        if (visible && !prefersReducedMotion && !cancelled && cells.length > 0 && rafId === null) {
-          rafId = requestAnimationFrame(animate);
+        if (visible) {
+          startAnimation();
+        } else {
+          stopAnimation();
         }
       },
       { threshold: 0.05 }
     );
     observer.observe(canvas);
 
+    const onViewportChange = (e: MediaQueryListEvent) => {
+      isDesktop = e.matches;
+      if (isDesktop) {
+        if (!hasInitialized) {
+          loadPortrait();
+        } else if (prefersReducedMotion && cells.length > 0) {
+          drawStaticFrame();
+        } else {
+          startAnimation();
+        }
+      } else {
+        stopAnimation();
+      }
+    };
+    desktopQuery.addEventListener('change', onViewportChange);
+
     canvas.addEventListener('mousemove', onMouseMove);
     canvas.addEventListener('mouseleave', onMouseLeave);
     canvas.addEventListener('click', onClick);
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = async () => {
-      if (cancelled) return;
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch {
-          // Proceed with fallback monospace if font promise rejects
-        }
-      }
-      if (cancelled) return;
-      buildGrid(img);
-      startTime = performance.now();
-      if (prefersReducedMotion) {
-        drawStaticFrame();
-      } else {
-        rafId = requestAnimationFrame(animate);
-      }
-    };
-    img.src = imageSrc;
+    if (isDesktop) {
+      loadPortrait();
+    }
 
     return () => {
       cancelled = true;
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      stopAnimation();
       observer.disconnect();
+      desktopQuery.removeEventListener('change', onViewportChange);
       canvas.removeEventListener('mousemove', onMouseMove);
       canvas.removeEventListener('mouseleave', onMouseLeave);
       canvas.removeEventListener('click', onClick);

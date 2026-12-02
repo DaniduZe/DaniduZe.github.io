@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
+  BookOpen,
   Check,
   Copy,
   Github,
@@ -29,6 +30,8 @@ function ChannelIcon({ id }: { id: ContactChannel['id'] }) {
       return <Github className="h-[18px] w-[18px]" aria-hidden="true" />;
     case 'linkedin':
       return <Linkedin className="h-[18px] w-[18px]" aria-hidden="true" />;
+    case 'medium':
+      return <BookOpen className="h-[18px] w-[18px]" aria-hidden="true" />;
   }
 }
 
@@ -75,7 +78,7 @@ export function ContactSection() {
           <div className="mb-8 flex flex-col justify-between gap-4 lg:mb-12 lg:flex-row lg:items-end">
             <div>
               <div className="font-mono text-[11px] tracking-[0.12em] uppercase text-[#C6F432] lg:text-xs">
-                <span className="text-[#55555C]">04 /</span> Contact
+                <span className="text-[#55555C]">05 /</span> Contact
               </div>
               <h2 className="mt-3.5 max-w-[740px] text-[36px] leading-[1.03] font-semibold tracking-[-0.045em] text-[#EDEDED] sm:text-[46px] lg:mt-4 lg:text-[56px]">
                 Have a device that needs{' '}
@@ -309,6 +312,14 @@ export function ContactSection() {
                 className="transition-colors hover:text-[#EDEDED]"
               >
                 in/danidu-sennath
+              </a>
+              <a
+                href={PROFILE.mediumUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#EDEDED]"
+              >
+                medium/@danidusennath
               </a>
             </div>
             <a

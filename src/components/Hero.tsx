@@ -8,11 +8,11 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto max-w-[1440px] px-5 pt-4 pb-14 lg:px-20 lg:py-0">
+      <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-14 lg:px-20 lg:py-0">
         <div className="relative flex flex-col-reverse items-center gap-6 lg:min-h-[790px] lg:flex-row lg:items-center lg:justify-between">
           {/* Left Copy Column */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
             className="relative z-10 w-full lg:max-w-[640px] lg:py-16"
@@ -28,14 +28,12 @@ export function Hero() {
               </span>
             </div>
 
-            {/* Kicker */}
-            <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.12em] uppercase text-[#8A8A93] lg:text-xs">
-              <span className="h-px w-7 bg-[#C6F432]" aria-hidden="true" />
-              <span>{PROFILE.kicker}</span>
-            </div>
-
-            {/* Stacked Display Headline */}
-            <h1 className="mt-5 text-[52px] leading-[0.94] font-semibold tracking-[-0.055em] text-[#F2F2F2] sm:text-[72px] lg:mt-7 lg:text-[98px] xl:text-[104px]">
+            {/* Stacked Display Headline with Semantic Kicker */}
+            <h1 className="text-[52px] leading-[0.94] font-semibold tracking-[-0.055em] text-[#F2F2F2] sm:text-[72px] lg:text-[98px] xl:text-[104px]">
+              <span className="mb-5 flex items-center gap-2.5 font-mono text-[11px] leading-normal font-normal tracking-[0.12em] uppercase text-[#8A8A93] lg:mb-7 lg:text-xs">
+                <span className="h-px w-7 shrink-0 bg-[#C6F432]" aria-hidden="true" />
+                <span>{PROFILE.kicker}</span>
+              </span>
               <span className="block">
                 Hardware <span className="font-normal text-[#C6F432]">→</span>
               </span>
@@ -90,12 +88,12 @@ export function Hero() {
             </dl>
           </motion.div>
 
-          {/* Right Portrait Focal Point (Top on Mobile) */}
+          {/* Right Portrait Focal Point (Desktop Only) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, ease: 'easeOut' }}
-            className="relative flex w-full max-w-[350px] flex-col items-center sm:max-w-[440px] lg:max-w-[590px] xl:max-w-[620px]"
+            className="relative hidden w-full flex-col items-center lg:flex lg:max-w-[590px] xl:max-w-[620px]"
           >
             {/* Subtle radial Signal-Lime atmosphere behind the ASCII face */}
             <div
@@ -141,8 +139,7 @@ export function Hero() {
               <span>
                 <strong className="font-medium text-[#C6F432]">fig.01</strong> — ascii_portrait.tsx
               </span>
-              <span className="hidden sm:inline">84 × 57 glyphs · hover or click</span>
-              <span className="sm:hidden">tap to pulse</span>
+              <span>84 × 57 glyphs · hover or click</span>
             </div>
           </motion.div>
         </div>

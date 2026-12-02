@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github, Linkedin, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import type { ProjectItem } from '../data/projects';
+import { getProjectPath, type ProjectItem } from '../data/projects';
 
 interface CaseStudyDrawerProps {
   project: ProjectItem | null;
@@ -59,17 +59,26 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
               <span className="font-mono text-[11px] tracking-[0.08em] uppercase text-[#6B6B73]">
                 Case study · <span className="text-[#C6F432]">{project.code}</span> · {project.year}
               </span>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onClose();
-                }}
-                aria-label="Close case study drawer"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#222226] bg-[#0F0F10] text-[#B4B4BB] transition-colors hover:border-[#C6F432]/60 hover:text-[#C6F432] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6F432]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href={getProjectPath(project.id)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#222226] bg-[#0F0F10] px-3 font-mono text-[11px] text-[#B4B4BB] transition-colors hover:border-[#C6F432]/60 hover:text-[#C6F432]"
+                >
+                  Full page
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClose();
+                  }}
+                  aria-label="Close case study drawer"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#222226] bg-[#0F0F10] text-[#B4B4BB] transition-colors hover:border-[#C6F432]/60 hover:text-[#C6F432] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6F432]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             {/* Scrollable Body */}
@@ -94,6 +103,9 @@ export function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
                   <img
                     src={project.drawerImage}
                     alt={project.drawerImageCaption ?? project.title}
+                    width={project.drawerImageWidth}
+                    height={project.drawerImageHeight}
+                    decoding="async"
                     className="h-[210px] w-full object-cover sm:h-[240px]"
                   />
                   {project.drawerImageCaption && (

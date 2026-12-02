@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import {
   PROJECTS,
   PROJECT_CATEGORIES,
+  getProjectPath,
   type CodeLine,
   type ProjectCategory,
   type ProjectItem,
@@ -36,8 +37,14 @@ function ProjectVisual({
         <>
           <img
             src={project.image}
-            alt={project.title}
+            alt={
+              project.drawerImageCaption ??
+              `${project.title} — ${project.tagLine} engineering project by Danidu Sennath`
+            }
+            width={project.imageWidth}
+            height={project.imageHeight}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover grayscale contrast-[1.12] brightness-[0.82] transition-all duration-500 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-95"
           />
           <div
@@ -83,7 +90,6 @@ function ProjectVisual({
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
-  const [showAllMobile, setShowAllMobile] = useState(false);
 
   const counts = useMemo(() => {
     const map: Record<ProjectCategory, number> = {
@@ -105,6 +111,17 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
     if (activeCategory === 'All') return PROJECTS;
     return PROJECTS.filter((p) => p.categories.includes(activeCategory));
   }, [activeCategory]);
+
+  const handleCaseStudyLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    project: ProjectItem
+  ) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      onSelectProject(project);
+    }
+  };
 
   return (
     <section id="work" className="relative py-20 lg:py-32">
@@ -141,10 +158,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   role="tab"
                   type="button"
                   aria-selected={isSelected}
-                  onClick={() => {
-                    setActiveCategory(category);
-                    setShowAllMobile(true);
-                  }}
+                  onClick={() => setActiveCategory(category)}
                   className={`inline-flex h-[38px] items-center gap-2 rounded-[9px] px-4 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C6F432] ${
                     isSelected
                       ? 'bg-[#C6F432] text-[#0A0A0A]'
@@ -167,16 +181,16 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, idx) => {
+          {filteredProjects.map((project) => {
             const isFeaturedCard = project.featured && activeCategory === 'All';
-            const hiddenOnMobileCollapsed = !showAllMobile && activeCategory === 'All' && idx >= 3;
+            const projectHref = getProjectPath(project.id);
 
             if (isFeaturedCard) {
               return (
                 <motion.article
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.35 }}
@@ -235,17 +249,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
 
                     {/* Actions */}
                     <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectProject(project);
-                        }}
+                      <a
+                        href={projectHref}
+                        onClick={(e) => handleCaseStudyLinkClick(e, project)}
                         className="inline-flex h-[38px] items-center gap-2 rounded-lg bg-[#C6F432] px-3.5 text-[13px] font-semibold text-[#0A0A0A] transition-colors hover:bg-[#d2f857]"
                       >
                         Open case study
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} />
-                      </button>
+                      </a>
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -266,14 +277,12 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               <motion.article
                 key={project.id}
                 layout
-                initial={{ opacity: 0, y: 14 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.35 }}
                 onClick={() => onSelectProject(project)}
-                className={`group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#1C1C1F] bg-[#0F0F10] transition-colors hover:border-[#2E2E34] ${
-                  hiddenOnMobileCollapsed ? 'hidden md:flex' : 'flex'
-                }`}
+                className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#1C1C1F] bg-[#0F0F10] transition-colors hover:border-[#2E2E34]"
               >
                 <ProjectVisual project={project} className="h-[210px]" />
 
@@ -307,17 +316,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-[#18181B] px-[22px] py-4">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onSelectProject(project);
-                    }}
+                  <a
+                    href={projectHref}
+                    onClick={(e) => handleCaseStudyLinkClick(e, project)}
                     className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.02em] text-[#EDEDED] transition-colors group-hover:text-[#C6F432]"
                   >
                     Case study
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </button>
+                  </a>
                   <a
                     href={project.githubUrl}
                     target="_blank"
@@ -333,19 +339,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             );
           })}
         </div>
-
-        {/* Mobile Expand Button (matches Figma 390px) */}
-        {!showAllMobile && activeCategory === 'All' && filteredProjects.length > 3 && (
-          <div className="mt-5 md:hidden">
-            <button
-              type="button"
-              onClick={() => setShowAllMobile(true)}
-              className="flex h-12 w-full items-center justify-center rounded-[10px] border border-[#2A2A2E] bg-[#0F0F10] text-[15px] font-semibold text-[#EDEDED] transition-colors hover:border-[#C6F432]/50 hover:text-[#C6F432]"
-            >
-              Show all {filteredProjects.length} projects
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );
