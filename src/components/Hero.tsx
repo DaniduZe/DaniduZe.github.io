@@ -34,6 +34,7 @@ export function Hero() {
                 <span className="h-px w-7 shrink-0 bg-[#C6F432]" aria-hidden="true" />
                 <span>{PROFILE.kicker}</span>
               </span>
+              <span className="sr-only"> — </span>
               <span className="block">
                 Hardware <span className="font-normal text-[#C6F432]">→</span>
               </span>

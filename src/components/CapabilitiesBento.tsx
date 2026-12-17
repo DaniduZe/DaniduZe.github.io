@@ -38,7 +38,7 @@ export function CapabilitiesBento() {
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4 lg:gap-5">
           {/* L1 · Hardware: Electronics & Hardware (spans 2 cols × 2 rows on desktop) */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.35 }}
@@ -89,7 +89,7 @@ export function CapabilitiesBento() {
 
           {/* L2 · Firmware: Embedded & IoT Systems (spans 2 cols on desktop) */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.35, delay: 0.05 }}
@@ -153,7 +153,7 @@ export function CapabilitiesBento() {
 
           {/* L3 · Robotics (1 col) */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.35, delay: 0.1 }}
@@ -185,7 +185,7 @@ export function CapabilitiesBento() {
 
           {/* L5 · AI Development (1 col) */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.35, delay: 0.12 }}
@@ -217,7 +217,7 @@ export function CapabilitiesBento() {
 
           {/* L4 · Software: Full-Stack, Mobile & Cloud (spans 2 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.35, delay: 0.14 }}
@@ -251,7 +251,7 @@ export function CapabilitiesBento() {
 
           {/* End-to-End Signal Path Tile (spans 2 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.35, delay: 0.16 }}

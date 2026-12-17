@@ -63,7 +63,7 @@ export function JourneyTimeline() {
               {TIMELINE_ENTRIES.map((entry, idx) => (
                 <motion.li
                   key={entry.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-30px' }}
                   transition={{ duration: 0.3, delay: idx * 0.04 }}
